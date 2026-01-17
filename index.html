@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b3d2e" />
+  <title>Einsatztaktik Brandeinsatz – Quiz (Gruppenführer)</title>
+  <style>
+    :root{
+      --bg:#07130f;
+      --text:#eaf6f0;
+      --muted:#b7d6c8;
+      --accent:#35d07f;
+      --danger:#ff6b6b;
+      --warn:#ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(53,208,127,.18), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(255,209,102,.12), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:var(--accent)}
+    .wrap{max-width:980px;margin:0 auto;padding:18px}
+    header{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; margin:10px 0 14px;}
+    .kicker{color:var(--muted); font-size:14px}
+    h1{margin:0; font-size:clamp(22px, 3.2vw, 34px);}
+    .meta{display:flex; gap:10px; flex-wrap:wrap; align-items:center; color:var(--muted); font-size:14px; margin-top:6px;}
+    .pill{background: rgba(53,208,127,.12); border:1px solid rgba(53,208,127,.25); padding:6px 10px; border-radius:999px;}
+    .pill strong{color:var(--text)}
+    .grid{display:grid; gap:14px}
+    @media (min-width:900px){ .grid{grid-template-columns: 1.2fr .8fr} }
+    .card{background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden;}
+    .pad{padding:16px}
+    .small{font-size:13px; color:var(--muted)}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .row>*{flex:1}
+    .btn{appearance:none;border:0;cursor:pointer;padding:12px 14px;border-radius:12px;font-weight:700;background:var(--accent);color:#062013;width:100%}
+    .btn.secondary{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    .btn.danger{background:rgba(255,107,107,.15);color:var(--text);border:1px solid rgba(255,107,107,.35)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:14px 0}
+    .progress{height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),rgba(53,208,127,.5))}
+    .qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);color:var(--muted);font-size:13px}
+    .qnum{color:var(--muted);font-size:14px}
+    .question{font-size:18px;margin:10px 0 12px}
+    .choices{display:grid;gap:10px;margin:8px 0 10px}
+    .choice{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;user-select:none}
+    .choice:hover{border-color:rgba(53,208,127,.35)}
+    .bubble{width:20px;height:20px;border-radius:999px;border:2px solid rgba(255,255,255,.35);margin-top:1px;flex:0 0 20px;display:grid;place-items:center}
+    .bubble::after{content:"";width:10px;height:10px;border-radius:999px;background:transparent}
+    .choice.selected{border-color:rgba(53,208,127,.55);background:rgba(53,208,127,.10)}
+    .choice.selected .bubble{border-color:rgba(53,208,127,.9)}
+    .choice.selected .bubble::after{background:rgba(53,208,127,.95)}
+    .choice.correct{border-color:rgba(53,208,127,.8);background:rgba(53,208,127,.12)}
+    .choice.wrong{border-color:rgba(255,107,107,.65);background:rgba(255,107,107,.10)}
+    .feedback{border-radius:14px;padding:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);color:var(--muted);margin-top:10px}
+    .feedback strong{color:var(--text)}
+    .two{display:grid;gap:10px}
+    @media (min-width:560px){ .two{grid-template-columns:1fr 1fr} }
+    .toggle{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10)}
+    .toggle input{width:20px;height:20px}
+    input[type="text"]{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18);color:var(--text);outline:none}
+    input[type="text"]::placeholder{color:rgba(234,246,240,.5)}
+    .cert-preview{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2);overflow:hidden}
+    .footer{margin-top:14px;color:rgba(183,214,200,.85);font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Feuerwehr Rust · Übungsabend · Handyoptimiert</div>
+        <h1>Einsatztaktik Brandeinsatz – Quiz (Gruppenführer)</h1>
+        <div class="meta">
+          <span class="pill"><strong>20</strong> Fragen</span>
+          <span class="pill">Bestehen ab <strong>80%</strong></span>
+          <span class="pill"><strong>Zertifikat</strong> nach Bestehen</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="pad">
+          <div id="startView">
+            <h2 style="margin:0 0 10px">Start</h2>
+            <p class="small" style="margin:0">
+              Grundlage: Lernunterlage <em>„Einsatztaktik bei Brandeinsätzen“</em> (LFS Baden‑Württemberg). Interne Übung (kein offizielles Angebot).
+            </p>
+
+            <div class="two" style="margin-top:12px">
+              <label class="toggle"><input id="shuffleToggle" type="checkbox" checked />
+                <span><strong>Zufällige Reihenfolge</strong><br><span class="small">Empfohlen</span></span>
+              </label>
+              <label class="toggle"><input id="instantToggle" type="checkbox" checked />
+                <span><strong>Sofort‑Feedback</strong><br><span class="small">Lösung + Erklärung</span></span>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row">
+              <button class="btn" id="startBtn">Quiz starten</button>
+              <button class="btn secondary" id="howBtn" type="button">So funktioniert’s</button>
+            </div>
+
+            <div id="howBox" class="feedback" style="display:none">
+              <strong>So funktioniert’s</strong>
+              <ul style="margin:10px 0 0; padding-left:18px">
+                <li>Pro Frage genau <strong>eine</strong> Antwort.</li>
+                <li>Am Ende: Auswertung und bei ≥80% ein <strong>Zertifikat</strong>.</li>
+                <li>Name wird nur <strong>lokal</strong> genutzt (kein Upload).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="quizView" style="display:none">
+            <div class="qhead">
+              <div class="qnum" id="qNum">Frage 1/20</div>
+              <div class="badge" id="scoreBadge">0 richtig</div>
+            </div>
+            <div class="progress"><div class="bar" id="bar"></div></div>
+
+            <div class="question" id="questionText"></div>
+            <div class="choices" id="choices"></div>
+
+            <div class="row" style="margin-top:10px">
+              <button class="btn secondary" id="backBtn" type="button">Zurück</button>
+              <button class="btn" id="nextBtn" type="button" disabled>Weiter</button>
+            </div>
+
+            <div id="feedbackBox" class="feedback" style="display:none"></div>
+
+            <div class="footer">Tipp: Standards/Grundsätze helfen unter Stress handlungsfähig zu bleiben.</div>
+          </div>
+
+          <div id="resultView" style="display:none">
+            <h2 style="margin:0 0 10px">Ergebnis</h2>
+            <p id="resultLine" style="margin:0"></p>
+
+            <div class="divider"></div>
+
+            <div id="certArea" style="display:none">
+              <h2 style="margin:0 0 10px">Zertifikat</h2>
+              <p class="small" style="margin:0 0 10px">Name eintragen → Zertifikat erzeugen → als Bild speichern/teilen oder drucken.</p>
+
+              <div class="two">
+                <div>
+                  <label class="small" for="nameInput">Name</label>
+                  <input id="nameInput" type="text" placeholder="z.B. Max Mustermann" autocomplete="name" />
+                  <div class="row" style="margin-top:10px">
+                    <button class="btn" id="genCertBtn" type="button">Zertifikat erzeugen</button>
+                    <button class="btn secondary" id="printCertBtn" type="button" disabled>Drucken</button>
+                  </div>
+                  <div class="row" style="margin-top:10px">
+                    <button class="btn secondary" id="openCertBtn" type="button" disabled>Als Bild öffnen</button>
+                    <a class="btn secondary" id="downloadCertBtn" role="button" download="Zertifikat_Einsatztaktik_Brandeinsatz.png" style="text-align:center; text-decoration:none; display:none;">Bild herunterladen</a>
+                  </div>
+                  <p class="small" id="iosHint" style="display:none; margin-top:10px">
+                    iPhone/iPad: „Als Bild öffnen“ → Teilen → „Bild sichern“ oder „Drucken“.
+                  </p>
+                </div>
+                <div>
+                  <canvas id="certCanvas" class="cert-preview" width="1400" height="990"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:14px">
+              <button class="btn" id="restartBtn" type="button">Nochmal (neuer Durchlauf)</button>
+              <button class="btn danger" id="resetBtn" type="button">Fortschritt löschen</button>
+            </div>
+
+            <div class="footer">
+              Quelle/Grundlage: Lernunterlage „Einsatztaktik bei Brandeinsätzen“ (Landesfeuerwehrschule Baden‑Württemberg). Private Übungsumsetzung (kein offizielles LFS‑Angebot).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="pad">
+          <h2 style="margin:0 0 10px">Kurzübersicht</h2>
+          <p class="small" style="margin:0">
+            Themen u.a.: Fahrzeugaufstellung (20‑m‑Regel), „Einsatz mit Bereitstellung“, 4 Phasen der Erkundung, Lagemeldung,
+            Grundsätze (Nie am Feuer vorbei, 1. Rohr ans Feuer), Atemschutz (Sicherheitstrupp, Überwachung, Mayday), Ventilation,
+            besondere Lagen (Kaminbrand, elektrische Anlagen).
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 style="margin:0 0 10px">Für GitHub Pages</h2>
+          <ol class="small" style="margin:0; padding-left:18px">
+            <li>Datei als <strong>index.html</strong> in ein Repo hochladen.</li>
+            <li>Repo → <strong>Settings</strong> → <strong>Pages</strong> → Deploy from branch → main / root.</li>
+            <li>Danach den Pages‑Link teilen (z.B. WhatsApp).</li>
+          </ol>
+
+          <div class="divider"></div>
+
+          <div class="small"><strong>Datenschutz:</strong> Alles läuft lokal im Browser. Keine Datenübertragung.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const PASS_PERCENT = 80;
+  const QUIZ_TITLE = "Einsatztaktik Brandeinsatz (Gruppenführer)";
+  const ORG = "Feuerwehr Rust";
+
+  const QUESTIONS = [
+    { q: "Wie lautet der Standard zur Fahrzeugaufstellung bei Brandeinsätzen (Abstand zum Gebäude)?",
+      a: [
+        "Direkt vor den Haupteingang stellen, damit der Angriffstrupp kurze Wege hat.",
+        "Mindestens 50 m Abstand halten, um Rauchbelastung zu vermeiden.",
+        "Grundsätzlich 20 m über das Brandobjekt hinausfahren – wenn nicht möglich: 20 m davor stehen (Abstand Gebäudekante ↔ Löschfahrzeug).",
+        "So nah wie möglich an die Fassade, damit die Drehleiter weniger Platz benötigt."
+      ],
+      correct: 2,
+      expl: "Standard: 20 m vor oder hinter dem Gebäude (Abstand zwischen Gebäudekante und Löschfahrzeug). So bleibt Platz für Leiter/Drehleiter und Schlauchmanagement."
+    },
+    { q: "Warum soll das Löschfahrzeug möglichst auf der Seite des Brandobjekts stehen und Aufstellflächen für die Drehleiter frei lassen?",
+      a: [
+        "Damit Verkehrsteilnehmer nicht zwischen Fahrzeug und Einsatzstelle durchfahren und nachrückende Kräfte (v.a. Drehleiter) flexibel vorbei können.",
+        "Damit der Pumpenbedienstand das Feuer sehen kann.",
+        "Damit Schläuche nie gekreuzt werden müssen – unabhängig von der Lage.",
+        "Damit man in jedem Fall direkt im Grundstück/Hinterhof einfahren kann."
+      ],
+      correct: 0,
+      expl: "Auf der Seite des Brandobjekts aufstellen verhindert Durchfahren zwischen Fahrzeug und Einsatzstelle und erleichtert nachrückenden Kräften (insbesondere der Drehleiter) die Anfahrt/Aufstellung."
+    },
+    { q: "Welche zwei Voraussetzungen müssen erfüllt sein, damit du einen „Einsatz mit Bereitstellung“ befehlen kannst?",
+      a: [
+        "Drehleiter ist bereits vor dem Gebäude aufgebaut und der Verkehr ist komplett gesperrt.",
+        "Fahrzeugaufstellung ist fix und der Zugang ist bekannt bzw. das Objekt ist überschaubar.",
+        "Es wurde bereits eine vollständige Gesamtansicht durchgeführt und es ist „Feuer aus“ gemeldet.",
+        "Nur nachts und nur bei Wohngebäuden."
+      ],
+      correct: 1,
+      expl: "„Einsatz mit Bereitstellung“ ist sinnvoll, wenn Fahrzeugposition feststeht und Zugang bekannt/abschätzbar ist oder das Objekt überschaubar ist."
+    },
+    { q: "Wie lautet der korrekte Befehl für einen Einsatz mit Bereitstellung?",
+      a: [
+        "„Einsatz mit Bereitstellung! Aufbau bis Verteiler!“",
+        "„Wasserentnahmestelle, Lage des Verteilers, Zum Einsatz fertig!“",
+        "„Lage des Verteilers, Zum Einsatz fertig!“",
+        "„Wasserentnahmestelle, Angriffstrupp vor!“"
+      ],
+      correct: 1,
+      expl: "Der Einsatzbefehl lautet: „Wasserentnahmestelle, Lage des Verteilers, Zum Einsatz fertig!“"
+    },
+    { q: "In welcher Reihenfolge sollen die 4 Phasen der Erkundung idealerweise durchgeführt werden?",
+      a: [
+        "Befragung → Gesamtansicht → Frontalansicht → Innenansicht",
+        "Frontalansicht → Befragung → Innenansicht → Gesamtansicht",
+        "Innenansicht → Frontalansicht → Gesamtansicht → Befragung",
+        "Gesamtansicht → Innenansicht → Befragung → Frontalansicht"
+      ],
+      correct: 1,
+      expl: "Ideal: Frontalansicht, Befragung, Innenansicht, Gesamtansicht."
+    },
+    { q: "Welche Punkte gehören typischerweise zur Frontalansicht?",
+      a: [
+        "Nur Funkspruch vorbereiten und Status 4 drücken.",
+        "Wo brennt/verraucht es? Personen an Fenstern/vor dem Objekt? Zugänge ins Gebäude?",
+        "Atemschutznotfall-Checkliste ausfüllen.",
+        "Abluftöffnung schaffen und Lüfter starten."
+      ],
+      correct: 1,
+      expl: "Frontalansicht = erster Überblick: Brand-/Rauchbild, Personenlage, erkennbare Zugänge."
+    },
+    { q: "Welche Fragen sind Kern der Befragung (so viel wie nötig, nicht mehr)?",
+      a: [
+        "Wie alt ist das Gebäude? Wie viele Quadratmeter? Wann wurde renoviert?",
+        "Wo brennt es? Sind dort noch Personen? Wie kommen wir dorthin? Sind weitere Personen im Gebäude?",
+        "Welche Versicherung ist zuständig? Gibt es Haustiere mit Chip?",
+        "Wie viele Hydranten hat die Straße?"
+      ],
+      correct: 1,
+      expl: "Fokus Befragung: Brandort, Personenlage (vom Brand ausgehend), Weg/Schlüssel/Alternativen, weitere Personen."
+    },
+    { q: "Was ist Ziel der Innenansicht?",
+      a: [
+        "Bis zur Rauchgrenze erkunden: Zugang, Treppenraum verraucht/rauchfrei, Hinweise auf Personen.",
+        "Nur Material ablegen und sofort den Lüfter starten.",
+        "Direkt bis zur Brandstelle gehen – unabhängig vom Rauch.",
+        "Nur die Rückseite des Gebäudes ansehen."
+      ],
+      correct: 0,
+      expl: "Innenansicht: Informationen im Gebäude sammeln (mindestens bis zur Rauchgrenze), um sichere Planung zu ermöglichen."
+    },
+    { q: "Was muss eine Lagemeldung enthalten?",
+      a: [
+        "Nur die Adresse und ob es brennt oder nicht.",
+        "Wer meldet? Was ist passiert? Eingeleitete Maßnahmen? Weitere Kräfte benötigt?",
+        "Nur „Feuer aus“ oder „Feuer groß“.",
+        "Nur die eingesetzten Strahlrohre und die Schlauchlängen."
+      ],
+      correct: 1,
+      expl: "Vier Bausteine: Wer meldet, was passiert ist, welche Maßnahmen laufen, ob weitere Kräfte nötig sind."
+    },
+    { q: "Wann ist eine „Lage auf Sicht“ (Eintreffmeldung) insbesondere erforderlich?",
+      a: [
+        "Immer sofort beim Aussteigen – unabhängig von der Lage.",
+        "Nur wenn schon beim ersten Blick klar ist, dass zu wenig/falsche Kräfte alarmiert wurden und dringend nachgefordert werden muss.",
+        "Erst nach Abschluss aller Nachlöscharbeiten.",
+        "Nur wenn bereits ein Zugführer vor Ort ist."
+      ],
+      correct: 1,
+      expl: "„Lage auf Sicht“ nur, wenn sofort klar ist: Alarmierung reicht nicht – dringend Nachforderung nötig."
+    },
+    { q: "Was bedeutet der Grundsatz „Nie am Feuer vorbei“?",
+      a: [
+        "Trupps dürfen auch zur Menschenrettung nicht am Feuer vorbei gehen, solange der Brand nicht unter Kontrolle ist.",
+        "Trupps dürfen am Feuer vorbei, wenn sie schnell sind.",
+        "Nur im Außenangriff gilt dieser Grundsatz nicht.",
+        "Gilt nur für den Wassertrupp."
+      ],
+      correct: 0,
+      expl: "Trupps dürfen niemals am Feuer vorbei geschickt werden – auch nicht zur Menschenrettung."
+    },
+    { q: "Was steckt hinter dem Grundsatz „1. Rohr ans Feuer“?",
+      a: [
+        "Das erste Rohr wird immer zur Riegelstellung eingesetzt.",
+        "In der Regel muss zuerst Brandbekämpfung eingeleitet werden, damit weitere Trupps sicher eingesetzt werden können.",
+        "Das erste Rohr dient nur der Wasserversorgung.",
+        "Das erste Rohr ist grundsätzlich ein B‑Rohr."
+      ],
+      correct: 1,
+      expl: "Unkontrolliertes Feuer kann Rückzugswege abschneiden und sich schnell ausbreiten – deshalb: meist zuerst Brandbekämpfung."
+    },
+    { q: "Warum soll kein gleichzeitiger Innen- und Außenangriff erfolgen?",
+      a: [
+        "Weil dadurch automatisch die Wasserentnahme nicht mehr funktioniert.",
+        "Weil ein Atemschutztrupp durch Wasserstrahl durchnässt werden kann (Schutzwirkung sinkt), Wasserdampf/Trümmer gefährden ihn.",
+        "Weil der Außenangriff immer wirkungslos ist.",
+        "Weil der Innenangriff dann schneller wird."
+      ],
+      correct: 1,
+      expl: "Zeitgleicher Innen- und Außenangriff erhöht Verletzungsgefahr für Atemschutztrupp (Durchnässung, Dampf, Trümmer)."
+    },
+    { q: "Welche Kriterien müssen erfüllt sein, damit eine sichere Belüftung gestartet werden kann?",
+      a: [
+        "Lüfter sofort nach Eintreffen starten – unabhängig vom Angriffstrupp.",
+        "Trupp am Feuer/Brandbekämpfung begonnen, Abluftöffnung vorhanden, keine Personen an verrauchten Fenstern/Balkonen.",
+        "Nur eine Abluftöffnung – alles andere egal.",
+        "Nur wenn der Treppenraum bereits verraucht ist."
+      ],
+      correct: 1,
+      expl: "Belüftung bringt Sauerstoff: deshalb erst, wenn der Trupp am Feuer ist und Brandbekämpfung läuft; Abluftöffnung nötig; Personen an verrauchten Fenstern vorher retten."
+    },
+    { q: "Welche Standardmaßnahme gilt bei nicht verrauchten Treppenräumen, wenn weitere Personen im Gebäude vermutet werden?",
+      a: [
+        "Treppenraum gezielt verrauchen, um Personen zu finden.",
+        "Unbedingt Raucheintritt verhindern (mobiler Rauchverschluss konsequent) und nach Abluftöffnung über den Treppenraum belüften.",
+        "Wohnungstüren im Treppenraum grundsätzlich aufreißen, um schneller zu suchen.",
+        "Fenster im Treppenraum einschlagen, um mehr Licht zu bekommen."
+      ],
+      correct: 1,
+      expl: "Treppenraum rauchfrei halten: konsequent mobiler Rauchverschluss; nach Abluftöffnung ggf. Belüftung über Treppenraum."
+    },
+    { q: "Welche Aussage zu Angriffswegen ist richtig?",
+      a: [
+        "Fenster/Balkone sind der Standard-Angriffsweg für Innenangriff.",
+        "Wann immer möglich: Treppenraum als Angriffsweg nutzen; Fenster/Balkone nur ausnahmsweise und nicht zur Rettung (vermutlich) bewusstloser Personen geeignet.",
+        "Der Kellerabgang auf der Rückseite ist immer besser als der Treppenraum.",
+        "Angriffswege sind egal, solange Wasser am Rohr ist."
+      ],
+      correct: 1,
+      expl: "Treppenraum ist Standard. Fenster/Balkone nur Ausnahme; zur Rettung (vermutlich) bewusstloser Personen nicht geeignet."
+    },
+    { q: "Welche Aussage zum Sicherheitstrupp ist korrekt?",
+      a: [
+        "Ein Sicherheitstrupp wird nur bei sehr großen Bränden benötigt.",
+        "Bei jedem Atemschutzeinsatz muss mindestens ein Sicherheitstrupp bereitstehen; verzichten nur, wenn Rettung ohne Atemschutz sofort und sicher möglich ist (z.B. PKW‑Brand).",
+        "Sicherheitstrupp kann immer aufgelöst werden, wenn Personal knapp ist.",
+        "Sicherheitstrupp darf erst nach „Feuer aus“ bereitstehen."
+      ],
+      correct: 1,
+      expl: "FwDV 7: Bei jedem Atemschutzeinsatz mind. ein Sicherheitstrupp; Verzicht nur, wenn Rettung ohne Atemschutz sicher möglich ist (z.B. PKW‑Brand)."
+    },
+    { q: "Welche Aussage zur Atemschutzüberwachung trifft zu?",
+      a: [
+        "Dokumentation ist optional; Drucküberwachung ist immer Pflicht ab dem ersten Trupp.",
+        "Dokumentation immer; Drucküberwachung spätestens, wenn ein Sicherheitstrupp benötigt wird. Verantwortung bleibt beim Gruppenführer – auch bei Delegation.",
+        "Drucküberwachung macht ausschließlich der Angriffstrupp, außen wird nichts notiert.",
+        "Atemschutzüberwachung ist nur bei Innenangriff nötig."
+      ],
+      correct: 1,
+      expl: "Atemschutzüberwachung: Dokumentation immer; Drucküberwachung spätestens bei Bedarf Sicherheitstrupp; GF bleibt verantwortlich."
+    },
+    { q: "Wie lautet der Funkspruch zur Meldung eines Atemschutznotfalls (Mayday) und was folgt unmittelbar?",
+      a: [
+        "„Notfall, Notfall“ – danach normal weiter funken.",
+        "„Mayday, Mayday, Mayday … Mayday, kommen“ – danach sofort jeden anderen Funkverkehr einstellen.",
+        "„SOS“ – danach nur der Maschinist funkt weiter.",
+        "„Atemschutzproblem“ – danach zuerst eine Lagemeldung abgeben."
+      ],
+      correct: 1,
+      expl: "Atemschutznotfall: „Mayday, Mayday, Mayday“ … endet mit „Mayday, kommen“. Danach: sofort Funkstille für anderen Verkehr."
+    },
+    { q: "Welche Aussage ist bei Kamin-/Schornsteinbränden richtig?",
+      a: [
+        "Kaminbrand immer mit Wasser löschen, damit die Rußpartikel schnell abkühlen.",
+        "Wenn Gefahr besteht, dass sich der Abzug schließt: ggf. ABC‑Pulver einsetzen – niemals mit Wasser löschen.",
+        "Kaminbrand ist ungefährlich – keine Kontrollen nötig.",
+        "Nur von außen kühlen, aber Schornsteinfeger nie alarmieren."
+      ],
+      correct: 1,
+      expl: "Kaminbrand niemals mit Wasser löschen. Bei Gefahr des Schließens ggf. ABC‑Pulver; Verlauf erkunden, Schornstein über Einsatzdauer kontrollieren."
+    },
+    { q: "Was gilt bei Bränden an elektrischen Anlagen (z.B. Hochspannung)?",
+      a: [
+        "Abgesperrte Hochspannungsbereiche dürfen ohne fachkundiges Personal nicht betreten werden – auch nicht zur Menschenrettung; Betreiber/Energieversorger alarmieren und Abschaltung abwarten.",
+        "Hochspannungsbereiche dürfen betreten werden, wenn man isolierende Handschuhe trägt.",
+        "Sprühstrahl ist immer sicher, unabhängig vom Abstand.",
+        "Man darf in jedem Fall in die Anlage hinein, wenn keine Flammen sichtbar sind."
+      ],
+      correct: 0,
+      expl: "Hochspannungsbereiche ohne fachkundiges Personal nicht betreten – selbst nicht zur Menschenrettung. Betreiber/Energieversorger nachfordern und Abschaltung abwarten."
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  const startView = $("startView");
+  const quizView = $("quizView");
+  const resultView = $("resultView");
+
+  const startBtn = $("startBtn");
+  const howBtn = $("howBtn");
+  const howBox = $("howBox");
+
+  const shuffleToggle = $("shuffleToggle");
+  const instantToggle = $("instantToggle");
+
+  const qNum = $("qNum");
+  const scoreBadge = $("scoreBadge");
+  const bar = $("bar");
+  const questionText = $("questionText");
+  const choicesEl = $("choices");
+  const nextBtn = $("nextBtn");
+  const backBtn = $("backBtn");
+  const feedbackBox = $("feedbackBox");
+
+  const resultLine = $("resultLine");
+  const restartBtn = $("restartBtn");
+  const resetBtn = $("resetBtn");
+
+  const certArea = $("certArea");
+  const nameInput = $("nameInput");
+  const genCertBtn = $("genCertBtn");
+  const certCanvas = $("certCanvas");
+  const printCertBtn = $("printCertBtn");
+  const openCertBtn = $("openCertBtn");
+  const downloadCertBtn = $("downloadCertBtn");
+  const iosHint = $("iosHint");
+
+  let quiz = [];
+  let idx = 0;
+  let answers = [];
+  const STORAGE_KEY = "fw_rust_quiz_einsatztaktik_v1";
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function computeCorrect(){
+    let c = 0;
+    for(let i=0;i<quiz.length;i++){
+      if(answers[i] === quiz[i].correct) c++;
+    }
+    return c;
+  }
+
+  function saveState(){
+    const state = {
+      idx,
+      answers,
+      order: quiz.map(q=>q._id),
+      settings: { shuffle: shuffleToggle.checked, instant: instantToggle.checked }
+    };
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return false;
+      const s = JSON.parse(raw);
+      if(!s || !Array.isArray(s.order) || s.order.length !== QUESTIONS.length) return false;
+      const map = new Map(QUESTIONS.map((q,i)=>[i,q]));
+      quiz = s.order.map(id => Object.assign({_id:id}, map.get(id))).filter(Boolean);
+      answers = Array.isArray(s.answers) ? s.answers : Array(quiz.length).fill(null);
+      idx = s.idx ?? 0;
+      shuffleToggle.checked = !!(s.settings && s.settings.shuffle);
+      instantToggle.checked = !!(s.settings && s.settings.instant);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+  function newRun(){
+    const base = QUESTIONS.map((q,i)=>Object.assign({_id:i}, q));
+    quiz = shuffleToggle.checked ? shuffle(base) : base;
+    idx = 0;
+    answers = Array(quiz.length).fill(null);
+    feedbackBox.style.display = "none";
+    saveState();
+  }
+
+  function escapeHtml(s){
+    return (s+"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+  }
+
+  function updateHeader(){
+    qNum.textContent = `Frage ${idx+1}/${quiz.length}`;
+    const c = computeCorrect();
+    scoreBadge.textContent = `${c} richtig`;
+    bar.style.width = `${Math.round(((idx+1)/quiz.length)*100)}%`;
+  }
+
+  function render(){
+    const q = quiz[idx];
+    updateHeader();
+    questionText.textContent = q.q;
+
+    choicesEl.innerHTML = "";
+    q.a.forEach((t,i)=>{
+      const el = document.createElement("div");
+      el.className = "choice" + (answers[idx] === i ? " selected" : "");
+      el.setAttribute("role","button");
+      el.setAttribute("tabindex","0");
+      el.innerHTML = `<div class="bubble" aria-hidden="true"></div><div><strong>${String.fromCharCode(65+i)}.</strong> ${escapeHtml(t)}</div>`;
+      el.addEventListener("click", ()=>select(i));
+      el.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(i);} });
+      choicesEl.appendChild(el);
+    });
+
+    backBtn.disabled = (idx===0);
+    nextBtn.disabled = (answers[idx]===null);
+
+    if(instantToggle.checked && answers[idx]!==null){
+      showFeedback();
+      markCorrectness();
+    }else{
+      feedbackBox.style.display="none";
+    }
+
+    saveState();
+  }
+
+  function select(i){
+    answers[idx]=i;
+    nextBtn.disabled=false;
+
+    const items=[...choicesEl.querySelectorAll(".choice")];
+    items.forEach((el,ix)=>{
+      el.classList.toggle("selected", ix===i);
+      el.classList.remove("correct","wrong");
+    });
+
+    if(instantToggle.checked){
+      showFeedback();
+      markCorrectness();
+    }else{
+      feedbackBox.style.display="none";
+    }
+
+    updateHeader();
+    saveState();
+  }
+
+  function markCorrectness(){
+    const q=quiz[idx];
+    const sel=answers[idx];
+    const items=[...choicesEl.querySelectorAll(".choice")];
+    items.forEach((el,i)=>{
+      if(i===q.correct) el.classList.add("correct");
+      if(i===sel && sel!==q.correct) el.classList.add("wrong");
+    });
+  }
+
+  function showFeedback(){
+    const q=quiz[idx];
+    const sel=answers[idx];
+    if(sel===null) return;
+    const ok = sel===q.correct;
+    feedbackBox.style.display="block";
+    feedbackBox.innerHTML = `<strong>${ok ? "✅ Richtig" : "❌ Falsch"}</strong><br>${ok ? "" : `Korrekt ist <strong>${String.fromCharCode(65+q.correct)}</strong>.<br>`}<span class="small">${escapeHtml(q.expl)}</span>`;
+  }
+
+  function next(){
+    if(idx<quiz.length-1){ idx++; render(); return; }
+    finish();
+  }
+  function back(){ if(idx>0){ idx--; render(); } }
+
+  function finish(){
+    const total=quiz.length;
+    const correct=computeCorrect();
+    const percent=Math.round((correct/total)*100);
+    const passed=percent>=PASS_PERCENT;
+
+    startView.style.display="none";
+    quizView.style.display="none";
+    resultView.style.display="block";
+
+    resultLine.innerHTML = `Du hast <strong>${correct} von ${total}</strong> richtig (<strong>${percent}%</strong>). ` +
+      (passed ? `<br><span style="color:var(--accent);font-weight:800">Bestanden ✅</span>` :
+                `<br><span style="color:var(--warn);font-weight:800">Nicht bestanden – ab ${PASS_PERCENT}% ✅</span>`);
+
+    if(passed){
+      certArea.style.display="block";
+      try{ const n=localStorage.getItem("fw_rust_quiz_name")||""; if(n) nameInput.value=n; }catch(e){}
+      iosHint.style.display = (/iPad|iPhone|iPod/.test(navigator.userAgent||"")) ? "block" : "none";
+      drawCertPlaceholder();
+    }else{
+      certArea.style.display="none";
+    }
+    saveState();
+  }
+
+  function uid(){
+    const d=new Date();
+    const y=d.getFullYear();
+    const m=String(d.getMonth()+1).padStart(2,"0");
+    const da=String(d.getDate()).padStart(2,"0");
+    const rnd=Math.random().toString(16).slice(2,6).toUpperCase();
+    return `${y}${m}${da}-${rnd}`;
+  }
+
+  function drawCertPlaceholder(){
+    const ctx=certCanvas.getContext("2d");
+    const w=certCanvas.width, h=certCanvas.height;
+    ctx.clearRect(0,0,w,h);
+    const g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,"#0b3d2e"); g.addColorStop(1,"#07130f");
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle="rgba(255,255,255,.18)"; ctx.lineWidth=6; ctx.strokeRect(30,30,w-60,h-60);
+    ctx.fillStyle="rgba(234,246,240,.95)"; ctx.font="bold 64px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText("ZERTIFIKAT",80,150);
+    ctx.font="600 28px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillStyle="rgba(234,246,240,.85)";
+    ctx.fillText("Bitte Name eintragen und „Zertifikat erzeugen“ drücken.",80,220);
+    ctx.font="500 26px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillStyle="rgba(183,214,200,.85)";
+    ctx.fillText(`${ORG} · ${QUIZ_TITLE}`,80,270);
+  }
+
+  function fitText(ctx,text,maxWidth,baseFont,minPx){
+    const m=baseFont.match(/(\d+)px/);
+    let size=m?parseInt(m[1],10):40;
+    while(size>minPx){
+      const font=baseFont.replace(/\d+px/, `${size}px`);
+      ctx.font=font;
+      if(ctx.measureText(text).width<=maxWidth) return font;
+      size-=2;
+    }
+    return baseFont.replace(/\d+px/, `${minPx}px`);
+  }
+
+  function roundRect(ctx,x,y,w,h,r,fill,stroke){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y);
+    ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);
+    ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);
+    ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();
+    if(fill) ctx.fill();
+    if(stroke) ctx.stroke();
+  }
+
+  let lastCert=null;
+
+  function generateCertificate(){
+    const name=(nameInput.value||"").trim();
+    if(!name){ nameInput.focus(); alert("Bitte Namen eintragen."); return; }
+    try{ localStorage.setItem("fw_rust_quiz_name", name); }catch(e){}
+    const total=quiz.length;
+    const correct=computeCorrect();
+    const percent=Math.round((correct/total)*100);
+    if(percent<PASS_PERCENT){ alert("Zertifikat nur bei bestandenem Quiz."); return; }
+
+    const id=uid();
+    const d=new Date();
+    const dateStr=d.toLocaleDateString("de-DE",{year:"numeric",month:"2-digit",day:"2-digit"});
+    const timeStr=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+
+    const ctx=certCanvas.getContext("2d");
+    const w=certCanvas.width, h=certCanvas.height;
+    ctx.clearRect(0,0,w,h);
+
+    const g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,"#0b3d2e"); g.addColorStop(1,"#07130f");
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+
+    ctx.globalAlpha=0.10; ctx.fillStyle="#35d07f";
+    for(let x=0;x<w;x+=60) ctx.fillRect(x,0,18,h);
+    ctx.globalAlpha=1;
+
+    ctx.fillStyle="rgba(0,0,0,.18)"; ctx.fillRect(60,60,w-120,h-120);
+    ctx.strokeStyle="rgba(255,255,255,.18)"; ctx.lineWidth=6; ctx.strokeRect(40,40,w-80,h-80);
+
+    ctx.fillStyle="rgba(234,246,240,.96)";
+    ctx.font="800 64px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText("ZERTIFIKAT",110,170);
+
+    ctx.fillStyle="rgba(183,214,200,.9)";
+    ctx.font="600 26px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText(ORG,110,220);
+
+    ctx.fillStyle="rgba(234,246,240,.85)";
+    ctx.font="500 26px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText("bestätigt hiermit das Bestehen des internen Online‑Quiz",110,280);
+
+    ctx.fillStyle="rgba(234,246,240,.98)";
+    ctx.font=fitText(ctx,name,w-220,"800 72px system-ui, -apple-system, Segoe UI, Roboto, Arial",34);
+    ctx.fillText(name,110,390);
+
+    ctx.strokeStyle="rgba(53,208,127,.70)"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(110,410); ctx.lineTo(w-110,410); ctx.stroke();
+
+    ctx.fillStyle="rgba(234,246,240,.92)";
+    ctx.font="700 36px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText(QUIZ_TITLE,110,480);
+
+    ctx.fillStyle="rgba(183,214,200,.95)";
+    ctx.font="600 28px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText(`Ergebnis: ${correct}/${total} richtig (${percent}%)`,110,540);
+    ctx.fillText(`Bestehensgrenze: ${PASS_PERCENT}%`,110,585);
+
+    ctx.fillStyle="rgba(183,214,200,.85)";
+    ctx.font="500 22px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText(`Datum: ${dateStr} · Uhrzeit: ${timeStr}`,110,h-185);
+    ctx.fillText(`Zertifikat‑ID: ${id}`,110,h-145);
+
+    ctx.fillStyle="rgba(183,214,200,.65)";
+    ctx.font="500 18px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText("Hinweis: interner Übungsabend – kein offizielles Zertifikat einer Ausbildungsstelle.",110,h-105);
+
+    ctx.save();
+    ctx.translate(w-250,220); ctx.rotate(-0.08);
+    ctx.fillStyle="rgba(53,208,127,.18)";
+    ctx.strokeStyle="rgba(53,208,127,.85)";
+    ctx.lineWidth=6;
+    roundRect(ctx,-130,-90,260,180,22,true,true);
+    ctx.fillStyle="rgba(234,246,240,.95)";
+    ctx.font="800 34px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText("BESTANDEN",-108,-6);
+    ctx.fillStyle="rgba(234,246,240,.85)";
+    ctx.font="700 22px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+    ctx.fillText(`${percent}%`,-32,40);
+    ctx.restore();
+
+    lastCert=certCanvas.toDataURL("image/png");
+    openCertBtn.disabled=false;
+    printCertBtn.disabled=false;
+    downloadCertBtn.href=lastCert;
+    downloadCertBtn.style.display="inline-block";
+    saveState();
+  }
+
+  function openCertificate(){
+    if(!lastCert) return;
+    const w=window.open();
+    if(!w){ alert("Popup blockiert. Popups erlauben oder „Drucken“ nutzen."); return; }
+    w.document.write(`<title>Zertifikat</title><meta name="viewport" content="width=device-width, initial-scale=1" /><style>body{margin:0;background:#111;display:grid;place-items:center;min-height:100vh}img{max-width:100%;height:auto}.hint{color:#ddd;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:12px;text-align:center}</style><img src="${lastCert}" alt="Zertifikat" /><div class="hint">In Safari: Teilen → „Bild sichern“ oder „Drucken“</div>`);
+    w.document.close();
+  }
+
+  function printCertificate(){
+    if(!lastCert) return;
+    const w=window.open();
+    if(!w){ alert("Popup blockiert. Popups erlauben oder „Als Bild öffnen“ nutzen."); return; }
+    w.document.write(`<title>Zertifikat drucken</title><img src="${lastCert}" style="width:100%;max-width:1100px" /><script>window.onload=()=>{window.print();};<\/script>`);
+    w.document.close();
+  }
+
+  // UI wiring
+  howBtn.addEventListener("click",()=>{ howBox.style.display = (howBox.style.display!=="none") ? "none" : "block"; });
+
+  startBtn.addEventListener("click",()=>{
+    startView.style.display="none";
+    quizView.style.display="block";
+    resultView.style.display="none";
+    const resumed=loadState();
+    if(!resumed || !quiz || quiz.length!==QUESTIONS.length) newRun();
+    render();
+  });
+
+  nextBtn.addEventListener("click",next);
+  backBtn.addEventListener("click",back);
+
+  document.addEventListener("keydown",(e)=>{
+    if(quizView.style.display==="none") return;
+    if(e.key==="Enter" && answers[idx]!==null){
+      const tag=(document.activeElement && document.activeElement.tagName)||"";
+      if(tag!=="INPUT" && tag!=="TEXTAREA"){ e.preventDefault(); next(); }
+    }
+  });
+
+  restartBtn.addEventListener("click",()=>{
+    startView.style.display="none";
+    quizView.style.display="block";
+    resultView.style.display="none";
+    newRun(); render();
+  });
+
+  resetBtn.addEventListener("click",()=>{
+    if(confirm("Fortschritt wirklich löschen?")){
+      clearState();
+      alert("Fortschritt gelöscht.");
+      startView.style.display="block";
+      quizView.style.display="none";
+      resultView.style.display="none";
+      feedbackBox.style.display="none";
+      drawCertPlaceholder();
+    }
+  });
+
+  genCertBtn.addEventListener("click",generateCertificate);
+  openCertBtn.addEventListener("click",openCertificate);
+  printCertBtn.addEventListener("click",printCertificate);
+
+  drawCertPlaceholder();
+})();
+</script>
+</body>
+</html>
